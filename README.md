@@ -1,33 +1,35 @@
 # gini
 
-A split in a tree is useful only if the classes separate. gini is Gini impurity of class counts.
+Gini impurity of a list of class counts. `1 - sum((count / total)^2)`.
 
-Field: Mathematics.
+```python
+import gini
 
-## Run
-
+gini.gini([1, 1])  # 0.5
+gini.gini([5, 0])  # 0.0
 ```
-python gini.py
-```
 
-## Output from this machine
+`python gini.py` prints:
 
 ```
 0.5
 0.0
 ```
 
-## Test
+## What it does
+
+A pure node is `0`. A two-class split with equal counts is `0.5`. The counts are raw tallies, not probabilities, so `[2, 2]` and `[1, 1]` give the same impurity.
+
+A non-positive total or a negative count raises `ValueError`. `[0, 0]` is rejected.
+
+## Run the tests
 
 ```
 python -m unittest test_gini.py
 ```
 
-Those tests passed before this commit.
-
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+Impurity of one node. No information gain against a parent, and no entropy variant beside it. Both are unchecked in `ROADMAP.md`. Standard library only.
 
+MIT.
