@@ -8,7 +8,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 - [x] `python -m unittest test_gini.py` passes
 
 ## Later
-- [ ] Information gain between parent and children
+- [x] Information gain between parent and children
 - [ ] Entropy impurity beside Gini
 
 ## Not in this repository

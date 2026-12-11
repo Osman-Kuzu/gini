@@ -13,5 +13,8 @@ class T(unittest.TestCase):
             m.gini([0, 0])
 
 
+    def test_gain(self):
+        self.assertAlmostEqual(m.info_gain([2, 2], [[2, 0], [0, 2]]), 0.5)
+
 if __name__ == "__main__":
     unittest.main()
